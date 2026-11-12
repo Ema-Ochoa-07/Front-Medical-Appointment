@@ -1,10 +1,24 @@
 import { ChangeDetectorRef, Component, ElementRef, ViewChild } from '@angular/core';
 import { AppointmentService } from '../../services/appointment.service';
 import { Appointment } from '../../interfaces/appointment.interface';
-import { error } from 'node:console';
+
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatDatepickerModule } from '@angular/material/datepicker';
+import { MatInputModule } from '@angular/material/input';
+import { MAT_DATE_LOCALE, provideNativeDateAdapter } from '@angular/material/core';
+import { FormsModule } from '@angular/forms';
 
 @Component({
-  imports: [],
+  imports: [
+    MatFormFieldModule,  // Proporciona el contenedor visual del campo
+    MatDatepickerModule, // Permite utilizar el calendario
+    MatInputModule,      // Permite integrar input con Angular Material
+    FormsModule
+  ],
+  providers: [
+    provideNativeDateAdapter(),
+    { provide: MAT_DATE_LOCALE, useValue: 'es-CO' } // Configura la localización para Colombia
+  ],
   selector: 'app-appointment',
   styleUrl: './appointment.css',
   templateUrl: './appointment.html',
@@ -23,6 +37,12 @@ export class AppointmentComponent {
 
   //MOSTRA/OCULAR INCONSISTENCIAS
   mostrarInconsistencias  = false
+
+  //FECHA DE ATENCIÓN
+  fechaAtencion: Date | null = null
+
+  //FECHA MÍNIMA PERMITIDA
+  fechaMinima: Date = new Date()
 
   constructor( 
     private changeDetectorRef: ChangeDetectorRef,

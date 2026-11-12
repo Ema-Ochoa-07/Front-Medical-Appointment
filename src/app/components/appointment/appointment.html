@@ -6,6 +6,18 @@
         <div class="card-body">
             <h5 class="card-title">Cargar archivo de citas</h5>
 
+            <p class="card-text">Selecciona la fecha de atención</p>
+            <mat-form-field appearance="outline" class="w-100">
+                
+                <mat-label>Fecha de atención</mat-label>
+                <input matInput  [matDatepicker]="calendario"  [min]="fechaMinima" [(ngModel)]="fechaAtencion" placeholder="Seleccionar fecha">
+
+                <mat-datepicker-toggle matIconSuffix [for]="calendario"></mat-datepicker-toggle>
+                <mat-datepicker #calendario></mat-datepicker>
+
+
+            </mat-form-field>
+
             <p class="card-text">Selecciona el archivo</p>
 
             <input (change)="seleccionarArchivo($event)" #archivoInput type="file" class="form-control" accept=".xlsx, .xls, .csv">

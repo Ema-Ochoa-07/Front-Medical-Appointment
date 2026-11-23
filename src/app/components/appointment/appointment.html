@@ -1,98 +1,185 @@
+
 <div class="container mt-4">
 
-<!--<pre>{{ citas | json }}</pre> -->
+    <!--<pre>{{ citas | json }}</pre> -->
+
+    <h3 class="card-title">Cargar archivo de citas</h3>
 
     <div class="card mt-4">
         <div class="card-body">
-            <h5 class="card-title">Cargar archivo de citas</h5>
 
-            <p class="card-text">Selecciona la fecha de atención</p>
-            <mat-form-field appearance="outline" class="w-100">
-                
-                <mat-label>Fecha de atención</mat-label>
-                <input matInput  [matDatepicker]="calendario"  [min]="fechaMinima" [(ngModel)]="fechaAtencion" placeholder="Seleccionar fecha">
+            <div class="row g-3">
 
-                <mat-datepicker-toggle matIconSuffix [for]="calendario"></mat-datepicker-toggle>
-                <mat-datepicker #calendario></mat-datepicker>
+                <!-- LADO IZQUIERDO -->
+                <div class="col-12 col-md-6">
 
+                    <p class="card-text">Selecciona la fecha de atención</p>
 
-            </mat-form-field>
+                    <mat-form-field appearance="outline" class="w-100">
 
-            <p class="card-text">Selecciona el archivo</p>
+                        <mat-label>Fecha de atención</mat-label>
 
-            <input (change)="seleccionarArchivo($event)" #archivoInput type="file" class="form-control" accept=".xlsx, .xls, .csv">
+                        <input
+                            matInput
+                            [matDatepicker]="calendario"
+                            [min]="fechaMinima"
+                            [(ngModel)]="fechaAtencion"
+                            placeholder="Seleccionar fecha">
 
-            <button (click)="procesarArchivo()" [disabled]="!archivoSeleccionado || procesandoArchivo" type="button" class="btn btn-primary mt-3">Cargar citas</button>            
+                        <mat-datepicker-toggle
+                            matIconSuffix
+                            [for]="calendario">
+                        </mat-datepicker-toggle>
 
-            <!-- Mensaje mientras se procesa el archivo -->
-             @if (procesandoArchivo){
+                        <mat-datepicker #calendario></mat-datepicker>
+
+                    </mat-form-field>
+
+                </div>
+
+                <!-- LADO DERECHO -->
+                <div class="col-12 col-md-6">
+
+                    <p class="card-text">Selecciona el archivo</p>
+
+                    <input
+                        (change)="seleccionarArchivo($event)"
+                        #archivoInput
+                        type="file"
+                        class="form-control"
+                        accept=".xlsx, .xls, .csv">
+
+                    <button
+                        (click)="procesarArchivo()"
+                        [disabled]="!archivoSeleccionado || !fechaAtencion || procesandoArchivo"
+                        type="button"
+                        class="btn btn-primary mt-3">
+
+                        Cargar citas
+
+                    </button>
+
+                </div>
+
+            </div>
+
+            <!-- MENSAJE MIENTRAS SE PROCESA EL ARCHIVO -->
+            @if (procesandoArchivo) {
+
                 <div class="alert alert-info mt-3">
                     Procesando archivo, por favor espere...
                 </div>
-             }
 
-             @if (resulado_cargue){
+            }
+
+            <!-- RESULTADO DE LA IMPORTACIÓN -->
+            @if (resulado_cargue) {
+
                 <div class="alert alert-success mt-3">
 
-                <h5>IMPORTACIÓN FINALIZADA</h5>
+                    <h5>IMPORTACIÓN FINALIZADA</h5>
 
-                <p>✅ Citas creadas: {{ resulado_cargue.citasCreadas }}</p>
-                <p>👤 Pacientes nuevos: {{ resulado_cargue.pacientesNuevos }}</p>
-                <p>♻️ Pacientes existentes: {{ resulado_cargue.pacientesExistentes }}</p>
-                <p>⚠️ Inconsistencias: {{ resulado_cargue.inconsistencias.length }}</p>
-                
+                    <p>✅ Citas creadas: {{ resulado_cargue.citasCreadas }}</p>
+                    <p>👤 Pacientes nuevos: {{ resulado_cargue.pacientesNuevos }}</p>
+                    <p>♻️ Pacientes existentes: {{ resulado_cargue.pacientesExistentes }}</p>
+                    <p>⚠️ Inconsistencias: {{ resulado_cargue.inconsistencias.length }}</p>
+
                 </div>
 
+                <!-- VERIFICAR SI EXISTEN INCONSISTENCIAS -->
                 @if (resulado_cargue.inconsistencias.length > 0) {
 
-                        <button (click)="verInconsistencias()" 
-                                type="button"
-                                class="btn  btn-inline-secondary sm"
-                                title="Ver Inconsistencias">
-                               <strong><mark> 👁️Detalle Inconsistencias 👁️</mark></strong> 
-                        </button>
+                    <button
+                        (click)="verInconsistencias()"
+                        type="button"
+                        class="btn btn-inline-secondary sm"
+                        title="Ver Inconsistencias">
 
-                    @if(mostrarInconsistencias){
+                        <strong>
+                            <mark>👁️ Detalle Inconsistencias 👁️</mark>
+                        </strong>
+
+                    </button>
+
+                    <!-- MOSTRAR U OCULTAR EL DETALLE -->
+                    @if (mostrarInconsistencias) {
+
                         <div class="mt-3">
 
-                            @for (inconsistencia of resulado_cargue.inconsistencias; track inconsistencia.numero_documento) {
+                            <!-- RECORRER LAS INCONSISTENCIAS -->
+                            @for (inconsistencia of resulado_cargue.inconsistencias; track $index) {
 
                                 <div class="border rounded p-3 mb-2">
 
+                                    <!-- MOTIVO DE LA INCONSISTENCIA -->
                                     <p>
-                                        <strong>Documento:</strong>
-                                        {{ inconsistencia.numero_documento }}
+                                        <strong>Motivo:</strong>
+                                        {{ inconsistencia.motivo }}
                                     </p>
 
-                                    <p>
-                                        <strong>Nombre en Excel:</strong>
-                                        {{ inconsistencia.nombreExcel }}
-                                    </p>
+                                    <!-- INCONSISTENCIA POR FECHA -->
+                                    @if (inconsistencia.fechaSeleccionada) {
 
-                                    <p>
-                                        <strong>Nombre en sistema:</strong>
-                                        {{ inconsistencia.nombreSistema }}
-                                    </p>
+                                        <p>
+                                            <strong>Paciente:</strong>
+                                            {{ inconsistencia.paciente }}
+                                        </p>
+
+                                        <p>
+                                            <strong>Fecha seleccionada:</strong>
+                                            {{ inconsistencia.fechaSeleccionada }}
+                                        </p>
+
+                                        <p>
+                                            <strong>Fecha en Excel:</strong>
+                                            {{ inconsistencia.fechaExcel }}
+                                        </p>
+
+                                    } @else {
+
+                                        <!-- INCONSISTENCIA POR PACIENTE -->
+                                        <p>
+                                            <strong>Documento:</strong>
+                                            {{ inconsistencia.numero_documento }}
+                                        </p>
+
+                                        <p>
+                                            <strong>Nombre en Excel:</strong>
+                                            {{ inconsistencia.nombreExcel }}
+                                        </p>
+
+                                        <p>
+                                            <strong>Nombre en sistema:</strong>
+                                            {{ inconsistencia.nombreSistema }}
+                                        </p>
+
+                                    }
 
                                 </div>
 
                             }
+
                         </div>
+
                     }
 
-                    
-                }    
+                }
+
             }
+
         </div>
     </div>
 
+    <!-- TABLA DE MIS CITAS -->
     <h3 class="mt-4">Mis citas</h3>
 
     <div class="table-responsive">
+
         <table class="table table-bordered table-hover mt-3">
 
             <thead class="table-dark">
                 <tr>
+                    <th>Turno</th>
                     <th>Especialidad</th>
                     <th>Especialista</th>
                     <th>Estado</th>
@@ -102,18 +189,24 @@
             </thead>
 
             <tbody>
+
                 @for (cita of citas; track cita.id) {
+
                     <tr>
+                        <td>{{ cita.codigo_turno }}</td>
                         <td>{{ cita.especialidad }}</td>
                         <td>{{ cita.especialista }}</td>
                         <td>{{ cita.estado }}</td>
                         <td>{{ cita.fecha_cita }}</td>
                         <td>{{ cita.observacion }}</td>
                     </tr>
+
                 }
+
             </tbody>
+
         </table>
+
     </div>
+
 </div>
-
-

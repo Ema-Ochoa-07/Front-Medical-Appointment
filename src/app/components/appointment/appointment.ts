@@ -80,13 +80,19 @@ export class AppointmentComponent {
     procesarArchivo(){
       //console.log("Procesando archivo.....")
 
-      if(this.archivoSeleccionado){
+      if(this.archivoSeleccionado && this.fechaAtencion){
 
         this.procesandoArchivo = true
 
         const formData = new FormData()
 
+        const anio = this.fechaAtencion.getFullYear()
+        const mes = String( this.fechaAtencion.getMonth()+1 ).padStart(2,'0')//Se suma 1 por que JS cuenta los meses desde 0
+        const dia = String( this.fechaAtencion.getDate()).padStart(2,'0')
+        const fechaFormateada = anio +'-'+ mes+ '-'+ dia
+
         formData.append('file', this.archivoSeleccionado)
+        formData.append('fechaAtencion', fechaFormateada)
         //console.log(formData.get('file'))
 
       this.appointmentService.procesandoArchivo(formData).subscribe({

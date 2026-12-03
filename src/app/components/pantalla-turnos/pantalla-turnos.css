@@ -1,0 +1,387 @@
+
+/* =========================================
+   PANTALLA GENERAL
+========================================= */
+
+html,
+body {
+    height: 100%;
+    margin: 0;
+}
+
+.pantalla-turnos {
+    width: 100%;
+    height: 100vh;
+    padding: 20px;
+    box-sizing: border-box;
+    overflow: hidden;
+
+    display: flex;
+    flex-direction: column;
+
+    background: linear-gradient(
+        135deg,
+        #103d59,
+        #087e8b,
+        #12a6a2
+    );
+
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+
+/* =========================================
+   ENCABEZADO
+========================================= */
+
+.encabezado-turnos {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 0 5px 20px;
+    flex-shrink: 0;
+    color: white;
+}
+
+.logo-turniapp h1 {
+    margin: 0;
+    font-size: 2.2rem;
+    font-weight: 700;
+}
+
+.logo-turniapp span {
+    font-size: 1rem;
+}
+
+.fecha-hora {
+    font-size: 1.1rem;
+    font-weight: 500;
+}
+
+/*LOGO TURNIAPP +*/
+.brand{
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.brand-icon{
+    background-color: #ffffff;
+    color: #087e8b;
+    font-size: 2rem;
+    font-weight: 800;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 43px;
+    height: 43px;
+    border-radius: 14px;
+}
+
+.brand-text h1{
+    margin: 0;
+    font-size: 1.5rem;
+}
+
+.brand-text span{
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: #a6f0e8;
+}
+
+/* =========================================
+   CONTENIDO PRINCIPAL
+========================================= */
+
+.contenido-turnos {
+    flex: 1;
+    min-height: 0;
+
+    display: flex;
+    flex-direction: column;
+}
+
+.fila-contenido-turnos {
+    flex: 1;
+    height: 100%;
+    min-height: 0;
+}
+
+/* =========================================
+   DISTRIBUCIÓN DE LOS PANELES
+========================================= */
+
+@media (min-width: 992px) {
+
+    .panel-turno {
+        flex: 0 0 47%;
+        max-width: 47%;
+    }
+
+    .panel-listas {
+        flex: 0 0 53%;
+        max-width: 53%;
+    }
+
+}
+
+
+/* =========================================
+   PANEL IZQUIERDO
+========================================= */
+
+.panel-turno {
+    height: 100%;
+    min-height: 0;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    
+    color: white;
+    padding: 25px;
+
+    border: 1.8px solid #12a6a2;
+    border-radius: 20px;
+
+    
+}
+
+.mensaje-llamado {
+    background: linear-gradient(90deg, #087e8b, #12a6a2);
+    color: white;
+    font-size: 2rem;
+    font-weight: 700;
+    padding: 15px 35px;
+    border-radius: 50px;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+.informacion-turno {
+    text-align: center;
+}
+
+.informacion-turno h2 {
+    font-size: 4.5rem;
+    font-weight: 700;
+    margin: 0;
+}
+
+.codigo-turno {
+    display: inline-block;
+    background-color: #f0f5f8;
+    color: #103d59;
+    font-size: 8rem;
+    font-weight: 800;
+    line-height: 1.1;
+    padding: 8px 55px;
+    border-radius: 25px;
+    margin: 5px 0;    
+}
+
+.informacion-consultorio{
+    width: 85%;
+    text-align: center;
+    border-top: 1px solid rgba(255, 255, 255, 0.5);
+    margin-top: 15px;
+    padding-top: 15px;
+}
+
+
+.informacion-consultorio h3 {
+    font-size: 2.8rem;
+    font-weight: 700;
+    margin: 0 0 10px;
+}
+
+.informacion-consultorio p {
+    color: #8df0e9;
+    font-size: 1.6rem;
+    font-weight: 550;
+    padding-top: 2px;
+    margin: 0;
+}
+
+
+/* =========================================
+   PANEL DERECHO - CONTENEDOR DE LISTAS
+========================================= */
+
+.panel-listas {
+    height: 100%;
+    /*min-height: 0;*/
+
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+
+/* =========================================
+   TARJETAS DE FACTURACIÓN Y CONSULTORIO
+========================================= */
+
+.lista-facturacion,
+.lista-consultorio {
+    flex: 1;
+    min-height: 0;
+
+    display: flex;
+    flex-direction: column;
+
+    background-color: white;
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+
+/* =========================================
+   ENCABEZADOS DE LAS TARJETAS
+========================================= */
+
+.titulo-facturacion,
+.titulo-consultorio {
+    padding: 12px 18px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    color: white;
+    flex-shrink: 0;
+}
+
+.titulo-facturacion {
+    background: linear-gradient(
+        90deg,
+        #103d59,
+        #087e8b
+        /*#087e8b,
+        #12a6a2*/
+    );
+}
+
+.titulo-consultorio {
+    background: linear-gradient(
+        90deg,
+        #103d59,
+        #087e8b
+    );
+}
+
+.titulo-facturacion h2,
+.titulo-consultorio h2 {
+    margin: 0;
+    font-size: 1.4rem;
+    font-weight: 700;
+}
+
+.titulo-facturacion span,
+.titulo-consultorio span {
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+
+/* =========================================
+   CONTENEDORES DE LAS TABLAS
+========================================= */
+
+.lista-facturacion .table-responsive,
+.lista-consultorio .table-responsive {
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+}
+
+
+/* =========================================
+   TABLAS
+========================================= */
+
+.lista-facturacion .table,
+.lista-consultorio .table {
+    width: 100%;
+    margin-bottom: 0;
+    table-layout: fixed;/*DISTRIBUYE LAS COLUMNAS SEGÚN EL ANCHO DE LA TABLA*/
+}
+
+.lista-facturacion .table th,
+.lista-facturacion .table td,
+.lista-consultorio .table th,
+.lista-consultorio .table td {
+    padding: 9px 8px;
+    vertical-align: middle;
+    font-size: 0.95rem;
+    overflow-wrap: break-word;
+}
+
+.lista-facturacion thead,
+.lista-consultorio thead {
+    background-color: #f4f7f9;
+}
+
+/*EFECTO DE FILAS ALTERNADAS*/
+.lista-facturacion tbody tr:nth-child(even),
+.lista-consultorio tbody tr:nth-child(even) {
+    background-color: #f0f5f8;
+}
+
+
+/* =========================================
+   RESALTAR PACIENTE LLAMADO
+========================================= */
+
+.llamado-consulta td{
+    background-color: #8df0e9 !important;
+    font-weight: 700;
+}
+
+    /* Borde de color para identificar al paciente */
+.llamado-consulta td:first-child {
+    border-left: 8px solid #087e8b;
+}
+
+
+/* =========================================
+   ADAPTACIÓN PARA PANTALLAS PEQUEÑAS
+========================================= */
+
+@media (max-width: 991px) {
+
+    .pantalla-turnos {
+        height: auto;
+        min-height: 100vh;
+        overflow: visible;
+    }
+
+    .contenido-turnos {
+        flex: none;
+    }
+
+    .fila-contenido-turnos {
+        height: auto;
+        flex: none;
+    }
+
+    .panel-turno {
+        height: auto;
+        min-height: 350px;
+    }
+
+    .panel-listas {
+        height: auto;
+    }
+
+    .lista-facturacion,
+    .lista-consultorio {
+        flex: none;
+        min-height: 300px;
+        margin-bottom: 15px;
+    }
+
+}

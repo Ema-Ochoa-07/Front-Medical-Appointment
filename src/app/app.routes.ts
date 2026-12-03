@@ -3,7 +3,7 @@ import { AppointmentComponent } from './components/appointment/appointment';
 import { LoginComponent } from './components/login/login';
 import { authGuard } from './guards/auth-guard';
 import { HomeComponent } from './components/home/home';
-import { Turn_displayComponent } from './components/turn_display/turn_display';
+import { Turn_displayComponent } from './components/templates/turn_display/turn_display';
 
 
 export const routes: Routes = [

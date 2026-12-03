@@ -1,0 +1,166 @@
+
+<div class="pantalla-turnos">
+
+    <!-- ENCABEZADO -->
+    <header class="encabezado-turnos">
+
+        <div class="logo-turniapp">
+
+            <div class="brand">
+                <div class="brand-icon">+</div>
+
+                <div class="brand-text">
+                    <h1>TurniApp</h1>
+                    <span>Menos espera, mejor atención!!!</span>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="fecha-hora">
+            {{ fechaHora }}
+        </div>
+
+    </header>
+
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="container-fluid contenido-turnos">
+
+        <div class="row fila-contenido-turnos">
+
+            <!-- PANEL IZQUIERDO: TURNO LLAMADO -->
+            <section class="col-12 panel-turno">
+
+                <div class="mensaje-llamado">
+                    {{ turnoActual.mensaje }}
+                </div>
+
+                <div class="informacion-turno">
+
+                    <h2>Turno</h2>
+
+                    <div class="codigo-turno">
+                        {{ turnoActual.codigo }}
+                    </div>
+
+                </div>
+
+                <div class="informacion-consultorio">
+
+                    <h3>{{ turnoActual.paciente }}</h3>
+
+                    <p>{{ turnoActual.consultorio }}</p>
+
+                </div>
+
+            </section>
+
+
+            <!-- PANEL DERECHO: LISTAS -->
+            <section class="col-12 panel-listas">
+
+
+                <!-- LISTA DE FACTURACIÓN -->
+                <div class="lista-facturacion">
+
+                    <div class="titulo-facturacion">
+                        <h2>Facturación</h2>
+                        <span>Próximos a Facturar</span>
+                    </div>
+
+                    <div class="table-responsive">
+
+                        <table class="table">
+
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>Código Fact</th>
+                                    <th>Paciente</th>
+                                    <th>Especialidad</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+
+                                @for (paciente of pacientesFacturacion; track paciente.codigo) {
+
+                                    <tr [class.llamado-facturar]="paciente.codigo === codigoFactLlamado">
+
+                                        <td>{{ $index + 1 }}</td>
+
+                                        <td>{{ paciente.codigo }}</td>
+
+                                        <td>{{ paciente.paciente }}</td>
+
+                                        <td>{{ paciente.especialidad }}</td>
+
+                                    </tr>
+
+                                }
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+
+                <!-- LISTA DE CONSULTORIO -->
+                <div class="lista-consultorio">
+
+                    <div class="titulo-consultorio">
+                        <h2>Consultorio</h2>
+                        <span>Próximos a Consulta</span>
+                    </div>
+
+                    <div class="table-responsive">
+
+                        <table class="table">
+
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>Turno</th>
+                                    <th>Paciente</th>
+                                    <th>Especialidad</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+
+                                @for (paciente of pacientesConsultorio; track paciente.codigo) {
+
+                                    <tr [class.llamado-consulta]="paciente.codigo === codigoTurnoLlamado">
+
+                                        <td>{{ $index + 1 }}</td>
+
+                                        <td>{{ paciente.codigo }}</td>
+
+                                        <td>{{ paciente.paciente }}</td>
+
+                                        <td>{{ paciente.especialidad }}</td>
+
+                                    </tr>
+
+                                }
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+
+            </section>
+
+        </div>
+
+    </main>
+
+</div>
